@@ -1,127 +1,152 @@
-<p align="center"><img width="425" src="http://luispereiralabs.com/assets/kll/page-cover.png" alt="Imagem de Apresentação"></p>
+<p align="center">
+  <a href="https://luispereiralabs.com/projetos/kll.html"><img src="https://luispereiralabs.com/assets/kll/page-cover.webp" alt="Capa do projeto KLL" width="100%"></a>
+</p>
 
-## ⚡️ O que é o KLL?
+<h1 align="center">KLL</h1>
 
-Uma rede social desenvolvida para a web, adaptada para qualquer dispositivo. Baseada nas primeiras versões do Reddit, onde as pessoas partilham as suas ideias apenas com texto, sem elementos visuais como imagens ou vídeos, e os utilizadores podem votar positivamente ou negativamente nos posts.
+<p align="center">Uma rede social alternativa, só com texto.</p>
 
-KLL é uma aplicação desenvolvida em ambiente Web com Laravel. No quesito de preservar os dados foi realizado com base de dados MySQL.
+<p align="center">
+  <a href="https://luispereiralabs.com/projetos/kll.html"><img src="https://img.shields.io/badge/Ver_no_portfolio-392358?style=for-the-badge" alt="Ver no portfolio"></a>
+</p>
 
-> Esta não é um aplicação oficializada no mercado, foi construida no âmbito académico de forma aumentar as nossas capacidades técnicas e interpessoais.
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-392358?logo=laravel&logoColor=03e9f4" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-392358?logo=php&logoColor=03e9f4" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-392358?logo=mysql&logoColor=03e9f4" alt="MySQL">
+  <img src="https://img.shields.io/badge/HTML-392358?logo=html5&logoColor=03e9f4" alt="HTML">
+  <img src="https://img.shields.io/badge/CSS-392358?logo=css&logoColor=03e9f4" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-392358?logo=javascript&logoColor=03e9f4" alt="JavaScript">
+</p>
 
-## 💡 Pré-Requisitos
+## Sobre o projeto
 
-Para comerçar a usar o software localmente na sua máquina, basta instalar o [XAMPP](https://www.apachefriends.org/download.html) e [Composer](https://getcomposer.org/download).
+KLL é uma rede social para a web, adaptada a qualquer dispositivo. Inspira-se nas primeiras versões do Reddit: partilhas as tuas ideias só com texto, sem imagens nem vídeos a atrapalhar, e votas a favor ou contra nos posts.
 
-## ⚙️ Instalação
+A primeira versão foi feita na universidade. Mais tarde, o projeto foi reconstruído com a framework Laravel.
 
-Para colocar o projeto a funcionar localmente na sua máquina basta:
+| Ano | 2024 |
+| :-- | :-- |
+| **Plataforma** | Web |
+| **Contexto** | Projeto universitário de Programação Web 2, TeSP em Desenvolvimento Web e Multimédia, Instituto Politécnico do Cávado e do Ave |
+| **Equipa** | Francisca Costa, Lara Ribeiro, Luís Pereira |
 
-1. Clonar o repositório.
+## O que faz
 
-2. Abrir o XAMPP e iniciar o Apache e o MySQL.
+- Criar conta, iniciar sessão e editar os dados do perfil.
+- Escrever, editar e apagar posts e comentários.
+- Votar a favor ou contra em posts e comentários.
+- Pesquisar posts pelo título.
 
-3. Abrir o phpMyAdmin e criar uma base de dados com o nome "kll":
+## Imagens
 
-    ```sh
-    http://localhost/phpmyadmin
-    ```
+<p align="center">
+  <img src="https://luispereiralabs.com/assets/kll/1.webp" alt="Página inicial" width="49%">
+  <img src="https://luispereiralabs.com/assets/kll/2.webp" alt="Página de um post com comentários" width="49%">
+  <img src="https://luispereiralabs.com/assets/kll/3.webp" alt="Perfil de um utilizador" width="49%">
+  <img src="https://luispereiralabs.com/assets/kll/4.webp" alt="Início de sessão" width="49%">
+</p>
 
-4. Na raiz do projeto, fazer uma cópia do ficheiro ".env.example" e renomeá-lo para ".env".
+## Como executar
 
-5. Abrir a linha de comandos.
+Precisas do [XAMPP](https://www.apachefriends.org/download.html), com PHP 8.2 ou superior, e do [Composer](https://getcomposer.org/download).
 
-6. Ir para a pasta do projeto:
+1. Clona o repositório e instala as dependências:
 
-    ```sh
-    cd "pasta_do_projeto"
-    ```
+   ```sh
+   git clone https://github.com/luispereira1999/kll.git
+   cd kll
+   composer install
+   ```
 
-7. Instalar todos os pacotes e dependências necessárias do projeto (apenas necessário uma vez quando se faz clone do repositório):
+2. No XAMPP, inicia o Apache e o MySQL. Depois, cria uma base de dados chamada `kll` no [phpMyAdmin](http://localhost/phpmyadmin).
+3. Copia o ficheiro `.env.example` para `.env` e gera a chave da aplicação:
 
-    ```sh
-    composer install
-    ```
+   ```sh
+   php artisan key:generate
+   ```
 
-8. Gerar a chave para aceder à aplicação:
+4. Cria as tabelas, já com dados de exemplo:
 
-    ```sh
-    php artisan key:generate
-    ```
+   ```sh
+   php artisan migrate --seed
+   ```
 
-9. Criar tabelas da base de dados:
+5. Inicia o servidor e abre http://localhost:8000:
 
-    ```sh
-    php artisan migrate
-    ```
+   ```sh
+   php artisan serve
+   ```
 
-10. Inserir dados fictícios na base de dados:
+## Rotas
 
-    ```sh
-    php artisan db:seed --class=DatabaseSeeder
-    ```
+<details>
+<summary>Ver todas as rotas</summary>
 
-11. Iniciar o servidor:
+<br>
 
-    ```sh
-    php artisan serve
-    ```
+**Página inicial**
 
-12. Abrir a aplicação no browser a funcionar:
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `GET` | `/` | Ir para a página inicial. |
+| `GET` | `/search/{searchText}` | Pesquisar posts pelo título na página inicial. |
 
-    ```sh
-    http://localhost:8000
-    ```
+**Autenticação**
 
-## 📖 API
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `GET` | `/auth` | Ir para a página de autenticação. |
+| `POST` | `/auth/login` | Iniciar sessão de um utilizador. |
+| `POST` | `/auth/signup` | Registar um utilizador. |
+| `GET` | `/auth/logout` | Terminar sessão de um utilizador. |
 
-É graças à API que o software se comunica com o servidor, possibilitando a interação com a base de dados e o armazenamento de dados.
+**Utilizadores**
 
-Aqui você encontrará a lista de todos as funcionalidades disponíveis para efetuar essa comunicação.
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `GET` | `/profile/{userId}` | Ir para a página do perfil do utilizador. |
+| `GET` | `/account/{userId}` | Ir para a página de definições da conta. |
+| `PATCH` | `/account/edit-data/{userId}` | Atualizar os dados básicos do utilizador com login. |
+| `PATCH` | `/account/edit-password/{userId}` | Atualizar a palavra-passe do utilizador com login. |
+| `DELETE` | `/account/delete/{userId}` | Remover o utilizador com login. |
 
-| Rota                                  | Método | Descrição                                                                             |
-| :------------------------------------ | :----- | :------------------------------------------------------------------------------------ |
-| **PÁGINA INICIAL**                    |
-| /                                     | GET    | Ir para a página inicial.                                                             |
-| /search/{searchText}                  | GET    | Pesquisar posts pelo título na página inicial.                                        |
-| **AUTENTICAÇÃO**                      |
-| /auth                                 | GET    | Ir para a página de autenticação.                                                     |
-| /auth/login                           | POST   | Iniciar sessão de um utilizador.                                                      |
-| /auth/signup                          | POST   | Registar um utilizador.                                                               |
-| /auth/logout                          | GET    | Terminar sessão de um utilizador.                                                     |
-| **UTILIZADORES**                      |
-| /profile/{userId}                     | GET    | Ir para a página do perfil do utilizador.                                             |
-| /account/{userId}                     | GET    | Ir para a página de definições da conta.                                              |
-| /account/edit-data/{userId}           | PATCH  | Atualizar os dados básicos do utilizador com login.                                   |
-| /account/edit-password/{userId}       | PATCH  | Atualizar a palavra-passe do utilizador com login.                                    |
-| /account/delete/{userId}              | DELETE | Remover o utilizador com login.                                                       |
-| **POSTS**                             |
-| /posts/{postId}                       | GET    | Ir para a página de um post específico.                                               |
-| /posts/create                         | POST   | Criar um novo post.                                                                   |
-| /posts/edit/{postId}                  | PATCH  | Atualizar um post.                                                                    |
-| /posts/vote/{postId}                  | PATCH  | Atualizar um voto de um post.                                                         |
-| /posts/delete/{postId}                | DELETE | Remover um post.                                                                      |
-| **COMENTÁRIOS**                       |
-| /comments/create/{postId}             | POST   | Criar um novo comentário.                                                             |
-| /comments/edit/{commentId}            | PATCH  | Atualizar um comentário.                                                              |
-| /comments/vote/{commentId}            | PATCH  | Atualizar um voto de um comentário.                                                   |
-| /comments/delete/{commentId}/{postId} | DELETE | Remover um comentário.                                                                |
-| **ERRO FATAL**                        |
-| /500                                  | GET    | Ir para esta página quando existe uma erro que impede o funcionamento da aplicação.   |
-| **PÁGINA NÃO ENCONTRADA**             |
-| /404                                  | GET    | Mostrar esta página quando o utilizador tenta aceder uma rota que não foi encontrada. |
+**Posts**
 
-## 👍 Contribuições
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `GET` | `/posts/{postId}` | Ir para a página de um post específico. |
+| `POST` | `/posts/create` | Criar um novo post. |
+| `PATCH` | `/posts/edit/{postId}` | Atualizar um post. |
+| `PATCH` | `/posts/vote/{postId}` | Atualizar um voto de um post. |
+| `DELETE` | `/posts/delete/{postId}` | Remover um post. |
 
-As contribuições são o que tornam a comunidade de código aberto um lugar incrível para aprender, inspirar e criar. Quaisquer contribuições que você faça são muito apreciadas.
+**Comentários**
 
-Se você tiver uma sugestão de melhoria, por favor, faça fork do repositório e crie uma pull request. Ou pode simplesmente abrir um issue. Não se esqueça de dar uma estrela ao projeto! Obrigado mais uma vez!
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `POST` | `/comments/create/{postId}` | Criar um novo comentário. |
+| `PATCH` | `/comments/edit/{commentId}` | Atualizar um comentário. |
+| `PATCH` | `/comments/vote/{commentId}` | Atualizar um voto de um comentário. |
+| `DELETE` | `/comments/delete/{commentId}/{postId}` | Remover um comentário. |
 
-## ⭐️ Colaboradores
+**Erros**
 
--   Francisca Costa
--   Lara Ribeiro
--   Luís Pereira
+| Método | Rota | O que faz |
+| :-- | :-- | :-- |
+| `GET` | `/500` | Página de erro, quando a aplicação deixa de funcionar. |
+| `GET` | `/404` | Página mostrada quando a rota não existe. |
 
-## ⚠️ Licença
+</details>
 
-Ao contribuir para este projeto, você concorda com as políticas da licença [MIT](LICENSE).
+## Base de dados
+
+O modelo está em [`docs/er-model.png`](docs/er-model.png) e o script SQL em [`docs/database-script.sql`](docs/database-script.sql).
+
+<p align="center">
+  <img src="docs/er-model.png" alt="Modelo entidade-relação da base de dados" width="80%">
+</p>
+
+## Licença
+
+Código disponível com a licença [MIT](LICENSE).
